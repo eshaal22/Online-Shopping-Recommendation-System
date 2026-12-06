@@ -1,0 +1,444 @@
+# ONLINE SHOPPING RECOMMENDATION SYSTEM
+
+## Final Project Report
+
+**Project Name:** Online Shopping Recommendation System  
+**Project Type:** Machine Learning Project  
+**Main Algorithm:** Random Forest Classifier  
+**Programming Language:** Python
+
+### Submitted By – Group Members
+
+1. Hareem Rafiq
+2. Eshaal Atif
+
+**University:** Muhammad Ali Jinnah University  
+**Department:** Computer Science
+
+---
+
+# 1. Abstract
+
+Online shopping has become an important part of everyday life. Customers use online shopping websites to search for products, compare prices, read reviews, and make purchases. However, customers sometimes find it difficult to choose suitable products because online stores offer many different options.
+
+The Online Shopping Recommendation System is a machine learning project developed to analyse customer purchasing behaviour and predict whether a customer is likely to purchase a product.
+
+This project uses information such as product names, categories, prices, discounts, ratings, previous purchases, product views, and shopping activities to make predictions.
+
+The system uses a machine learning algorithm called Random Forest Classifier. It learns patterns from the available dataset and predicts whether a purchase is likely to happen or not.
+
+The project also displays the top 10 product records with the highest predicted purchase probabilities. Different evaluation techniques, including accuracy, precision, recall, F1-score, confusion matrix, and ROC-AUC, are used to evaluate the model.
+
+The Random Forest model achieved an accuracy of 61% and an ROC-AUC score of approximately 0.641.
+
+The main purpose of this project is to demonstrate how machine learning can be used to understand shopping behaviour, predict purchasing decisions, and support product recommendation tasks.
+
+# 2. Introduction
+
+Online shopping allows customers to purchase products through websites and mobile applications. Customers can explore different product categories, check prices, read reviews, and add products to their shopping carts.
+
+Online stores collect different types of information about customers and products. This information can help businesses understand customer interests and purchasing patterns.
+
+For example, if a customer frequently views electronic products, has purchased similar products before, and adds products to their shopping cart, these activities may provide useful information about their purchasing behaviour.
+
+Machine learning can analyse this information and identify patterns that may help predict future purchasing decisions.
+
+This project develops an Online Shopping Recommendation System using Python and machine learning. The system analyses shopping data, trains a Random Forest model, predicts purchase behaviour, and displays products with higher predicted purchase probabilities.
+
+# 3. Problem Statement
+
+Online shopping platforms provide customers with many different products. Finding suitable products among numerous available options can be difficult.
+
+Businesses also need to understand which products customers are more likely to purchase.
+
+Without analysing customer and product information, it can be difficult to identify purchasing patterns and make useful product suggestions.
+
+Therefore, this project aims to develop a machine learning system that analyses shopping information and predicts whether a customer is likely to purchase a product.
+
+# 4. Project Objectives
+
+The main objectives of this project are:
+
+1. To analyse online shopping data.
+2. To understand customer purchasing behaviour.
+3. To explore different product categories, prices, ratings, and discounts.
+4. To prepare the dataset for machine learning.
+5. To develop a purchase prediction model using Random Forest.
+6. To predict whether a customer will purchase a product.
+7. To evaluate the performance of the machine learning model.
+8. To identify the top 10 product records with the highest predicted purchase probabilities.
+9. To save the trained model and project results for future use.
+
+# 5. Technologies and Tools Used
+
+**Python:** The main programming language used to develop the project.
+
+**Jupyter Notebook:** Used to write and execute Python code in separate cells.
+
+**Visual Studio Code:** Used as the development environment.
+
+**Pandas:** Used to read, organise, and analyse the dataset.
+
+**NumPy:** Used for numerical operations.
+
+**Matplotlib:** Used to create graphs and visualisations.
+
+**Seaborn:** Used to create statistical graphs.
+
+**Scikit-learn:** Used to prepare the data, train the machine learning model, make predictions, and evaluate its performance.
+
+**Pickle:** Used to save and reload the trained machine learning model.
+
+# 6. Dataset Description
+
+The project uses an online shopping dataset containing 2,000 records and 19 columns.
+
+The dataset contains information about customers, products, prices, ratings, discounts, shopping activities, and purchase decisions.
+
+The dataset was created for this project and is used to demonstrate the machine learning process.
+
+## 6.1 Dataset Attributes
+
+| Column Name | Description |
+|---|---|
+| Customer_ID | Unique customer identifier |
+| Product_ID | Unique product identifier |
+| Product_Name | Name of the product |
+| Category | Product category |
+| Brand | Product brand |
+| Price_USD | Product price in US dollars |
+| Discount_Percentage | Discount offered on the product |
+| Rating | Customer rating |
+| Review_Count | Number of product reviews |
+| Stock_Quantity | Available product stock |
+| Customer_Age | Customer age |
+| Previous_Purchases | Number of previous purchases |
+| Product_Views | Number of product views |
+| Added_To_Cart | Indicates whether the product was added to the cart |
+| Purchase_History_Category | Customer's previous shopping category |
+| Session_Duration_Minutes | Time spent during the shopping session |
+| Season | Shopping season |
+| Device | Device used for shopping |
+| Will_Purchase | Indicates whether a purchase occurred |
+
+## 6.2 Target Variable
+
+The target column is **Will_Purchase**.
+
+- 0 = No Purchase
+- 1 = Purchase
+
+The machine learning model uses the other available information to predict this target value.
+
+# 7. Project Methodology
+
+The project was completed through several stages.
+
+## 7.1 Data Collection
+
+The first step was to prepare the online shopping dataset.
+
+The dataset contains 2,000 records with information about products, customers, and shopping activities. It was stored in CSV format and loaded into Python using Pandas.
+
+## 7.2 Data Exploration
+
+After loading the dataset, the data was examined to understand its structure and contents.
+
+The following operations were performed:
+
+- Displayed the first few records.
+- Checked the total number of rows and columns.
+- Examined column names and data types.
+- Calculated basic statistical information.
+- Checked for missing values.
+- Checked for duplicate records.
+- Examined the number of purchase and non-purchase records.
+
+## 7.3 Data Visualisation
+
+Graphs were created to understand different patterns in the shopping dataset.
+
+The following visualisations were prepared:
+
+- **Product Category Distribution:** Shows the number of products in different categories.
+- **Product Price Distribution:** Shows how product prices are distributed.
+- **Product Rating Distribution:** Shows the distribution of product ratings.
+- **Purchase Distribution:** Shows the number of purchase and non-purchase records.
+- **Category Purchase Rate:** Helps compare purchasing rates across product categories.
+- **Discount and Purchase Rate:** Helps explore the relationship between discounts and purchasing behaviour.
+
+## 7.4 Data Preprocessing
+
+Before training the machine learning model, the dataset needed to be prepared.
+
+Customer_ID and Product_ID were removed because they are identifiers rather than useful shopping behaviour features for this model.
+
+Some dataset columns contained text values, such as product names, categories, brands, seasons, and devices.
+
+Machine learning algorithms require numerical input. Therefore, these text columns were converted into numerical columns using a technique called One-Hot Encoding.
+
+After preprocessing, the dataset was divided into two parts:
+
+- **Input Features (X):** Information used by the model to make predictions.
+- **Target Variable (y):** The Will_Purchase column that the model needs to predict.
+
+## 7.5 Splitting the Dataset
+
+The dataset was divided into training and testing data.
+
+- **Training Data:** 80% of the dataset, used to teach the machine learning model.
+- **Testing Data:** 20% of the dataset, used to evaluate how well the model makes predictions on records it did not train on.
+
+| Dataset | Records | Percentage |
+|---|---:|---:|
+| Training Data | 1,600 | 80% |
+| Testing Data | 400 | 20% |
+| Total | 2,000 | 100% |
+
+A fixed random state was used so that the same data split could be reproduced.
+
+## 7.6 Model Selection
+
+The project uses the Random Forest Classifier algorithm.
+
+Random Forest is a machine learning algorithm that combines multiple decision trees to make a prediction.
+
+Each decision tree analyses the available information and produces a result. The Random Forest model combines the results of these trees to make its final prediction.
+
+For this project, the Random Forest model was created using 100 decision trees.
+
+The model was trained using the prepared training dataset.
+
+## 7.7 Purchase Prediction
+
+After training, the model was used to predict the purchasing behaviour of the testing dataset.
+
+The model produces two possible results:
+
+- 1: The customer is predicted to purchase the product.
+- 0: The customer is predicted not to purchase the product.
+
+The model also provides purchase probabilities. These probabilities indicate how strongly the model predicts that a purchase will occur.
+
+## 7.8 Product Recommendation
+
+After generating purchase probabilities, the project sorts product records from the highest probability to the lowest probability.
+
+The top 10 records with the highest predicted purchase probabilities are displayed.
+
+Each recommendation includes:
+
+- Product name
+- Product category
+- Product price
+- Predicted purchase probability
+
+These recommendations are based on the available testing records. They are not yet personalised recommendations for a newly entered customer.
+
+# 8. Model Evaluation
+
+After training the Random Forest model, different evaluation techniques were used to measure its performance.
+
+## 8.1 Accuracy
+
+Accuracy measures the percentage of predictions that the model classified correctly.
+
+The model achieved an accuracy of 61%.
+
+## 8.2 Precision
+
+Precision measures how many of the records predicted as purchases were actually purchases.
+
+The model achieved a precision score of 0.60 for the purchase class.
+
+## 8.3 Recall
+
+Recall measures how many of the actual purchases were correctly identified by the model.
+
+The model achieved a recall score of 0.53 for the purchase class.
+
+## 8.4 F1-Score
+
+F1-score combines precision and recall into one measurement.
+
+The model achieved an F1-score of 0.56 for the purchase class.
+
+## 8.5 Confusion Matrix
+
+A confusion matrix shows the difference between actual results and predicted results.
+
+The confusion matrix obtained from the project was:
+
+| Actual / Predicted | No Purchase | Purchase |
+|---|---:|---:|
+| No Purchase | 143 | 66 |
+| Purchase | 90 | 101 |
+
+The results can be explained as follows:
+
+- **True Negative (143):** Non-purchase records correctly predicted as non-purchases.
+- **False Positive (66):** Non-purchase records incorrectly predicted as purchases.
+- **False Negative (90):** Actual purchase records incorrectly predicted as non-purchases.
+- **True Positive (101):** Purchase records correctly predicted as purchases.
+
+The model correctly classified 143 non-purchase records and 101 purchase records.
+
+## 8.6 ROC-AUC Score
+
+ROC-AUC measures how well the model distinguishes between purchase and non-purchase records.
+
+The model achieved an ROC-AUC score of approximately 0.641.
+
+This indicates that the model has some ability to distinguish between the two classes, although its performance can be improved.
+
+## 8.7 ROC Curve
+
+The ROC curve shows the relationship between the true positive rate and false positive rate at different prediction thresholds.
+
+It helps us understand how the model performs when distinguishing between purchase and non-purchase records.
+
+## 8.8 Precision-Recall Curve
+
+The Precision-Recall curve shows the relationship between precision and recall at different prediction thresholds.
+
+It helps us understand the model's performance when identifying purchase records.
+
+# 9. Actual Model Evaluation Results
+
+The following results were obtained from the Random Forest model using the testing dataset.
+
+## 9.1 Main Evaluation Metrics
+
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 61.00% |
+| Precision | 0.60 |
+| Recall | 0.53 |
+| F1-Score | 0.56 |
+| ROC-AUC | 0.6406 |
+
+## 9.2 Classification Report
+
+| Class | Precision | Recall | F1-Score | Support |
+|---|---:|---:|---:|---:|
+| No Purchase (0) | 0.614 | 0.684 | 0.647 | 209 |
+| Purchase (1) | 0.605 | 0.529 | 0.564 | 191 |
+| Accuracy | — | — | 0.610 | 400 |
+| Macro Average | 0.609 | 0.607 | 0.606 | 400 |
+| Weighted Average | 0.609 | 0.610 | 0.608 | 400 |
+
+### Explanation of Results
+
+The model achieved an overall accuracy of 61%, meaning it correctly classified 61% of the 400 testing records.
+
+For the No Purchase class, the model achieved an F1-score of approximately 0.647.
+
+For the Purchase class, the model achieved an F1-score of approximately 0.564.
+
+The purchase recall score was 0.529, meaning the model identified approximately 53% of the actual purchase records.
+
+The ROC-AUC score of 0.6406 indicates that the model has some ability to distinguish between the two classes.
+
+These results show that the model can identify purchasing behaviour, but there is still room for improvement.
+
+# 10. Top 10 Product Recommendations
+
+The system generated purchase probabilities for the testing records and selected the 10 records with the highest predicted purchase probabilities.
+
+| No. | Product Name | Category | Price (USD) | Purchase Probability |
+|---:|---|---|---:|---:|
+| 1 | USB-C Charger | Electronics | 33.08 | 85% |
+| 2 | Sunscreen | Beauty | 17.30 | 82% |
+| 3 | Wireless Headphones | Electronics | 56.35 | 82% |
+| 4 | Yoga Mat | Sports | 63.78 | 82% |
+| 5 | Cotton T-Shirt | Fashion | 23.96 | 79% |
+| 6 | Laptop Backpack | Accessories | 77.63 | 75% |
+| 7 | Denim Jeans | Fashion | 34.15 | 74% |
+| 8 | Cotton T-Shirt | Fashion | 26.68 | 73% |
+| 9 | Winter Jacket | Fashion | 65.60 | 73% |
+| 10 | Bluetooth Speaker | Electronics | 108.38 | 73% |
+
+### Explanation of Recommendations
+
+The USB-C Charger received the highest predicted purchase probability of 85%.
+
+Sunscreen, Wireless Headphones, and Yoga Mat each received a predicted purchase probability of 82%.
+
+The remaining products received predicted probabilities between 73% and 79%.
+
+These percentages represent the model's predictions based on the available dataset. They do not guarantee that customers will actually purchase these products.
+
+The recommendation results are saved in the file named top_10_product_recommendations.csv.
+
+# 11. Project Output Files
+
+The project generates several output files.
+
+- **trained_model.pkl:** Contains the saved Random Forest model.
+- **evaluation_report.csv:** Contains the classification report and evaluation results.
+- **top_10_product_recommendations.csv:** Contains the top 10 product recommendations.
+- **product_analysis.png:** Contains the product category analysis graph.
+- **evaluation_results.png:** Contains the model evaluation graphs.
+
+These files help organise and preserve the results of the project.
+
+# 12. Advantages of the System
+
+The system provides several advantages:
+
+1. It analyses online shopping information in an organised way.
+2. It helps identify customer purchasing patterns.
+3. It predicts whether a purchase is likely to happen.
+4. It provides purchase probabilities.
+5. It displays the top 10 product records with the highest predicted purchase probabilities.
+6. It evaluates model performance using different evaluation techniques.
+7. It saves the trained model for future use.
+8. It uses Python libraries that are widely used in data analysis and machine learning.
+
+# 13. Limitations
+
+Although the project demonstrates machine learning-based purchase prediction, it has some limitations.
+
+1. The dataset contains 2,000 records and was created for this project.
+2. The model's performance depends on the quality and information available in the dataset.
+3. The system uses the available dataset rather than live information from an actual shopping website.
+4. The recommendations are based on existing test records.
+5. The current project does not provide a complete website or mobile application.
+6. The model cannot guarantee that a customer will actually purchase a recommended product.
+
+# 14. Future Scope
+
+The project can be improved in the future by:
+
+1. Using larger datasets containing real shopping information.
+2. Developing a website where users can view product recommendations.
+3. Adding a feature that accepts new customer information.
+4. Providing personalised recommendations for individual customers.
+5. Connecting the system to a real online shopping database.
+6. Updating the model when new shopping information becomes available.
+7. Improving model performance through better feature selection and data preparation.
+
+# 15. Conclusion
+
+The Online Shopping Recommendation System demonstrates how machine learning can be used to analyse online shopping information and predict customer purchasing behaviour.
+
+The project was developed using Python, Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn.
+
+A Random Forest Classifier was trained to predict whether a customer would purchase a product. The model was evaluated using accuracy, precision, recall, F1-score, confusion matrix, ROC-AUC, ROC curve, and Precision-Recall curve.
+
+The Random Forest model achieved an accuracy of 61%, an F1-score of 0.56 for the purchase class, and an ROC-AUC score of approximately 0.641.
+
+The system also generated purchase probabilities and displayed the top 10 product records with the highest predicted purchase probabilities.
+
+The trained model was saved and loaded again to demonstrate its reusability.
+
+Overall, this project provides a practical demonstration of how machine learning can support online shopping analysis, purchase prediction, and product recommendation tasks.
+
+# 16. References
+
+1. Python Documentation – https://docs.python.org/3/
+2. Pandas Documentation – https://pandas.pydata.org/docs/
+3. NumPy Documentation – https://numpy.org/doc/
+4. Matplotlib Documentation – https://matplotlib.org/stable/
+5. Seaborn Documentation – https://seaborn.pydata.org/
+6. Scikit-learn Documentation – https://scikit-learn.org/stable/
